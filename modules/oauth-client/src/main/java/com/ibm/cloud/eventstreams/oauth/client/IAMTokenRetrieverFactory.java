@@ -62,7 +62,7 @@ abstract class IAMTokenRetrieverFactory {
             try {
                 tokenEndpointUrl = new URL(IAM_TOKEN_ENDPOINT);
             } catch (Exception ee) {
-                // this should not happen
+                throw new IllegalStateException("invalid default token endpoint: " + IAM_TOKEN_ENDPOINT, ee);
             }
         }
 

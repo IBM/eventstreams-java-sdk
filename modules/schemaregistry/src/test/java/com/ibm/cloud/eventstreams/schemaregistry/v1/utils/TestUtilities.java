@@ -82,7 +82,7 @@ public class TestUtilities {
                 // retrieve the path segment before the query parameter
                 parsedPath = fullPath.split("\\?", 2)[0];
             }
-            if (parsedPath.isEmpty() || parsedPath == null) {
+            if (parsedPath == null || parsedPath.isEmpty()) {
                 return null;
             }
 

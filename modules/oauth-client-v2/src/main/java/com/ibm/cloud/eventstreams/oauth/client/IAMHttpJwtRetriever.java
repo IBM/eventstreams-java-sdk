@@ -25,6 +25,7 @@ import com.ibm.cloud.eventstreams.oauth.client.internal.JwtResponseParser;
 import com.ibm.cloud.eventstreams.oauth.client.internal.Retry;
 import com.ibm.cloud.eventstreams.oauth.client.internal.UnretryableException;
 import org.apache.kafka.common.KafkaException;
+import org.apache.kafka.common.config.ConfigException;
 import org.apache.kafka.common.security.oauthbearer.JwtRetriever;
 import org.apache.kafka.common.security.oauthbearer.JwtRetrieverException;
 import org.slf4j.Logger;
@@ -117,8 +118,14 @@ public class IAMHttpJwtRetriever implements JwtRetriever {
         } catch (Exception e) {
             String backOffMs = cu.validateString("sasl.login.retry.backoff.ms");
             String backoffMaxMs = cu.validateString("sasl.login.retry.backoff.max.ms");
-            this.loginRetryBackoffMs = Long.parseLong(backOffMs);
-            this.loginRetryBackoffMaxMs = Long.parseLong(backoffMaxMs);
+            try {
+                this.loginRetryBackoffMs = Long.parseLong(backOffMs);
+                this.loginRetryBackoffMaxMs = Long.parseLong(backoffMaxMs);
+            } catch (NumberFormatException nfe) {
+                throw new ConfigException(String.format(
+                        "The OAuth configuration options sasl.login.retry.backoff.ms (%s) and "
+                                + "sasl.login.retry.backoff.max.ms (%s) must be numeric", backOffMs, backoffMaxMs));
+            }
         }
 
         this.loginConnectTimeoutMs = cu.validateInteger("sasl.login.connect.timeout.ms", false);
@@ -140,6 +147,7 @@ public class IAMHttpJwtRetriever implements JwtRetriever {
      *
      * @throws JwtRetrieverException Thrown on errors related to IO, parsing, etc. during retrieval
      */
+    @Override
     public String retrieve() throws JwtRetrieverException {
         String requestBody = requestFormatter.formatBody();
         Retry<String> retry = new Retry<>(loginRetryBackoffMs, loginRetryBackoffMaxMs);
