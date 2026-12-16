@@ -41,6 +41,9 @@ updates:
         patterns: ["*"]
         update-types: ["minor", "patch"]
     ignore:
+      # oauth-client and oauth-client-v2 each track their own kafka-clients major
+      - dependency-name: "org.apache.kafka:kafka-clients"
+        update-types: ["version-update:semver-major"]
       # checkstyle 11 and newer need JDK 17, the build runs on 11
       - dependency-name: "com.puppycrawl.tools:checkstyle"
         update-types: ["version-update:semver-major"]
