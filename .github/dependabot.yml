@@ -1,0 +1,81 @@
+version: 2
+
+updates:
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+      - "/.github/actions/*"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/London"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+    labels: ["dependencies", "github-actions"]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "gradle"
+    directories:
+      - "/"
+      - "/services/*"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/London"
+    cooldown:
+      default-days: 5
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
+    groups:
+      gradle-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      gradle-test:
+        patterns: ["org.junit*", "org.mockito*", "org.assertj*", "org.testcontainers*"]
+        update-types: ["minor", "patch"]
+      gradle-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    labels: ["dependencies", "java"]
+    open-pull-requests-limit: 10
+
+  - package-ecosystem: "maven"
+    directories:
+      - "/"
+      - "/tools/*"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/London"
+    cooldown:
+      default-days: 5
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
+    groups:
+      maven-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      maven-plugins:
+        patterns: ["org.apache.maven.plugins:*", "org.codehaus.mojo:*"]
+        update-types: ["minor", "patch"]
+      maven-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    labels: ["dependencies", "java"]
+    open-pull-requests-limit: 10
