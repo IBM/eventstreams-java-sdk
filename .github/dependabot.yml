@@ -40,6 +40,10 @@ updates:
       maven-minor-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # checkstyle 11 and newer need JDK 17, the build runs on 11
+      - dependency-name: "com.puppycrawl.tools:checkstyle"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "build"
       include: "scope"
