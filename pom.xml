@@ -43,7 +43,7 @@
 
     <testng-version>7.12.0</testng-version>
     <okhttp3-version>5.5.1</okhttp3-version>
-    <surefire-version>3.6.1</surefire-version>
+    <surefire-version>3.7.0</surefire-version>
     <jacoco-plugin-version>0.8.15</jacoco-plugin-version>
     <maven-deploy-plugin-version>3.2.0</maven-deploy-plugin-version>
     <central-publishing-plugin-version>0.11.0</central-publishing-plugin-version>
@@ -56,7 +56,7 @@
     <maven-checkstyle-plugin-version>3.6.0</maven-checkstyle-plugin-version>
     <checkstyle-version>10.26.1</checkstyle-version>
     <maven-reports-plugin-version>3.9.0</maven-reports-plugin-version>
-    <maven-failsafe-plugin-version>3.6.1</maven-failsafe-plugin-version>
+    <maven-failsafe-plugin-version>3.7.0</maven-failsafe-plugin-version>
     <maven-buildnumber-plugin-version>3.4.1</maven-buildnumber-plugin-version>
     <slf4j-version>2.0.18</slf4j-version>
 
